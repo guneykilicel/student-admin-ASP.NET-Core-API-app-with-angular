@@ -1,40 +1,74 @@
-# StudentAdminUi
+# Student Admin Portal
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.1.0.
+A full-stack CRUD application for managing student records, built with an **ASP.NET Core Web API** back end and an **Angular** front end. The user interface is in Turkish.
 
-## Development server
+![Student list with sorting and pagination](src/assets/gitI/sp2.png)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Features
 
-## Code scaffolding
+- Student list with search, column sorting and pagination
+- Create, update and delete student records, including address and gender
+- Profile photo upload
+- Toast notifications for the result of each operation
+- API documentation through Swagger UI
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Tech Stack
 
-## Build
+| Layer | Technologies |
+| --- | --- |
+| Front end | Angular 16, Angular Material, RxJS, TypeScript |
+| Back end | ASP.NET Core (.NET 6), Entity Framework Core 7, AutoMapper, Swashbuckle |
+| Database | Microsoft SQL Server |
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Architecture
 
-## Running unit tests
+- **Repository pattern** (`IStudentRepository`, `IImageRepository`) keeps data access and file storage out of the controllers.
+- **Separate data and domain models**, mapped with AutoMapper profiles.
+- **EF Core migrations** define the database schema.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## API
 
-## Running end-to-end tests
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/Students` | List all students |
+| GET | `/Students/{studentId}` | Get one student |
+| POST | `/Students/Add` | Create a student |
+| PUT | `/Students/{studentId}` | Update a student |
+| DELETE | `/Students/{studentId}` | Delete a student |
+| POST | `/Students/{studentId}/upload-image` | Upload a profile photo |
+| GET | `/Genders` | List gender options |
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Screenshots
 
-## Further help
+| Swagger UI | Edit student |
+| --- | --- |
+| ![Swagger UI](src/assets/gitI/sa.png) | ![Edit student form](src/assets/gitI/sp4.png) |
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Getting Started
 
+### Prerequisites
 
-![](https://github.com/guneykilicel/student-admin-ASP.NET-Core-API-app-with-angular/blob/main/src/assets/gitI/sa.png)
-![](https://github.com/guneykilicel/student-admin-ASP.NET-Core-API-app-with-angular/blob/main/src/assets/gitI/sp1.png)
-![](https://github.com/guneykilicel/student-admin-ASP.NET-Core-API-app-with-angular/blob/main/src/assets/gitI/sp2.png)
-![](https://github.com/guneykilicel/student-admin-ASP.NET-Core-API-app-with-angular/blob/main/src/assets/gitI/sp3.png)
-![](https://github.com/guneykilicel/student-admin-ASP.NET-Core-API-app-with-angular/blob/main/src/assets/gitI/sp4.png)
-![](https://github.com/guneykilicel/student-admin-ASP.NET-Core-API-app-with-angular/blob/main/src/assets/gitI/sp5.png)
-![](https://github.com/guneykilicel/student-admin-ASP.NET-Core-API-app-with-angular/blob/main/src/assets/gitI/sp6.png)
-![](https://github.com/guneykilicel/student-admin-ASP.NET-Core-API-app-with-angular/blob/main/src/assets/gitI/sp7.png)
-![](https://github.com/guneykilicel/student-admin-ASP.NET-Core-API-app-with-angular/blob/main/src/assets/gitI/sp8.png)
-![](https://github.com/guneykilicel/student-admin-ASP.NET-Core-API-app-with-angular/blob/main/src/assets/gitI/sp9.png)
-![](https://github.com/guneykilicel/student-admin-ASP.NET-Core-API-app-with-angular/blob/main/src/assets/gitI/sp10.png)
+- .NET 6 SDK
+- SQL Server (SQL Server Express works)
+- Node.js and npm
+
+### Back end
+
+1. Check the `StudentAdminPortalDb` connection string in `Student.API/Student.API/appsettings.json`.
+2. Create the database and run the API:
+
+```bash
+cd Student.API/Student.API
+dotnet tool install --global dotnet-ef
+dotnet ef database update
+dotnet run
+```
+
+### Front end
+
+```bash
+npm install
+npm start
+```
+
+Open `http://localhost:4200`. The front end expects the API at `https://localhost:44359` (the IIS Express profile). If your API runs on another address, update `baseApiUrl` in the service files under `src/app/students/`.
